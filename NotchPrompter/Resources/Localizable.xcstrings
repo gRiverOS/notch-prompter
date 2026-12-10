@@ -119,13 +119,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Te damos la bienvenida" } }
       }
     },
-    "Example script" : {
-      "comment" : "Title of the first-run welcome window",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Example script" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Guion de ejemplo" } }
-      }
-    },
     "Example script body" : {
       "comment" : "Script preloaded on first launch; teaches the shortcuts while being read. The key is a label, not the text.",
       "localizations" : {
