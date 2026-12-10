@@ -112,6 +112,13 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Escribe tu primer guion" } }
       }
     },
+    "Show Welcome" : {
+      "comment" : "Menu item that reopens the first-run welcome window",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show Welcome" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar bienvenida" } }
+      }
+    },
     "Welcome" : {
       "comment" : "Title of the first-run welcome window",
       "localizations" : {
@@ -122,8 +129,8 @@
     "Example script body" : {
       "comment" : "Script preloaded on first launch; teaches the shortcuts while being read. The key is a label, not the text.",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Welcome to Notch Prompter. This is an example script, so you can see how it reads.\n\nPress Control, Option and Space to start and pause the scroll. Press it now and watch the words move.\n\nControl, Option and the up arrow make it faster. Control, Option and the down arrow make it slower.\n\nControl, Option and R send the script back to the start. Control, Option and T hide the panel or bring it back.\n\nWhen you are ready, open the menu bar icon, choose Edit Script and replace all of this with your own words." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Te damos la bienvenida a Notch Prompter. Este es un guion de ejemplo para que veas cómo se lee.\n\nPresiona Control, Opción y Espacio para iniciar y pausar el desplazamiento. Pruébalo ahora y mira cómo se mueven las palabras.\n\nControl, Opción y la flecha hacia arriba lo hacen más rápido. Control, Opción y la flecha hacia abajo lo hacen más lento.\n\nControl, Opción y R devuelven el guion al inicio. Control, Opción y T ocultan el panel o lo vuelven a mostrar.\n\nCuando estés listo, abre el ícono de la barra de menú, elige Editar guion y reemplaza todo esto con tus propias palabras." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To start and stop the scroll, press Control, Option and Space. If this panel is covering the menu bar icon, press Control, Option and T to hide it.\n\nWelcome to Notch Prompter. This is an example script, so you can see how it reads.\n\nControl, Option and the up arrow make it faster. Control, Option and the down arrow make it slower.\n\nControl, Option and R send the script back to the start. Control, Option and T hide the panel or bring it back.\n\nWhen you are ready, open the menu bar icon, choose Edit Script and replace all of this with your own words." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Para iniciar y detener el desplazamiento, presiona Control, Opción y Espacio. Si este panel te tapa el ícono de la barra de menú, presiona Control, Opción y T para ocultarlo.\n\nTe damos la bienvenida a Notch Prompter. Este es un guion de ejemplo para que veas cómo se lee.\n\nControl, Opción y la flecha hacia arriba lo hacen más rápido. Control, Opción y la flecha hacia abajo lo hacen más lento.\n\nControl, Opción y R devuelven el guion al inicio. Control, Opción y T ocultan el panel o lo vuelven a mostrar.\n\nCuando estés listo, abre el ícono de la barra de menú, elige Editar guion y reemplaza todo esto con tus propias palabras." } }
       }
     }
   },

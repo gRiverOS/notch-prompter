@@ -19,6 +19,7 @@ struct NotchPrompterApp: App {
                     }
                 }
             }
+            Button("Show Welcome") { delegate.openWelcome() }
             Divider()
             Button("Quit") { NSApplication.shared.terminate(nil) }
         }
@@ -67,23 +68,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject, NSWi
         if outcome.showsWelcome { openWelcome() }
     }
 
-    private func openWelcome() {
-        let window = NSWindow(
-            contentRect: CGRect(x: 0, y: 0, width: 380, height: 300),
-            styleMask: [.titled, .closable],
-            backing: .buffered,
-            defer: false
-        )
-        window.title = String(localized: "Welcome")
-        window.contentView = NSHostingView(rootView: WelcomeView { [weak self] in
-            self?.welcomeWindow?.close()
-            self?.openEditor()
-        })
-        window.isReleasedWhenClosed = false
-        window.delegate = self
-        window.center()
-        welcomeWindow = window
-        window.makeKeyAndOrderFront(nil)
+    /// Reuses the window while it is open, like `openEditor()`. The window sizes
+    /// itself from the view, so a longer language or a sixth shortcut cannot clip it.
+    func openWelcome() {
+        if welcomeWindow == nil {
+            let window = NSWindow(contentViewController: NSHostingController(
+                rootView: WelcomeView { [weak self] in
+                    self?.welcomeWindow?.close()
+                    self?.openEditor()
+                }
+            ))
+            window.title = String(localized: "Welcome")
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.delegate = self
+            window.center()
+            welcomeWindow = window
+        }
+        welcomeWindow?.makeKeyAndOrderFront(nil)
         NSApplication.shared.activate(ignoringOtherApps: true)
     }
 
@@ -112,7 +114,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject, NSWi
     }
 
     func windowWillClose(_ notification: Notification) {
-        guard (notification.object as? NSWindow) === editorWindow else { return }
+        let closing = notification.object as? NSWindow
+        if closing === welcomeWindow {
+            welcomeWindow = nil
+            return
+        }
+        guard closing === editorWindow else { return }
         if draft.text != engine.text {
             engine.text = draft.text
         }
