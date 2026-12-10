@@ -86,6 +86,45 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Write your script from the menu" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Escribe tu guion desde el menú" } }
       }
+    },
+    "Notch Prompter is running" : {
+      "comment" : "Heading of the first-run welcome window",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Notch Prompter is running" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Notch Prompter está funcionando" } }
+      }
+    },
+    "Look for this icon in the menu bar." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Look for this icon in the menu bar." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Busca este ícono en la barra de menú." } }
+      }
+    },
+    "The panel may be covering it. The shortcuts work either way." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The panel may be covering it. The shortcuts work either way." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Puede que el panel lo esté tapando. Los atajos funcionan igual." } }
+      }
+    },
+    "Write your first script" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Write your first script" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Escribe tu primer guion" } }
+      }
+    },
+    "Example script" : {
+      "comment" : "Title of the first-run welcome window",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Example script" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Guion de ejemplo" } }
+      }
+    },
+    "Example script body" : {
+      "comment" : "Script preloaded on first launch; teaches the shortcuts while being read. The key is a label, not the text.",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Welcome to Notch Prompter. This is an example script, so you can see how it reads.\n\nPress Control, Option and Space to start and pause the scroll. Press it now and watch the words move.\n\nControl, Option and the up arrow make it faster. Control, Option and the down arrow make it slower.\n\nControl, Option and R send the script back to the start. Control, Option and T hide the panel or bring it back.\n\nWhen you are ready, open the menu bar icon, choose Edit Script and replace all of this with your own words." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Te damos la bienvenida a Notch Prompter. Este es un guion de ejemplo para que veas cómo se lee.\n\nPresiona Control, Opción y Espacio para iniciar y pausar el desplazamiento. Pruébalo ahora y mira cómo se mueven las palabras.\n\nControl, Opción y la flecha hacia arriba lo hacen más rápido. Control, Opción y la flecha hacia abajo lo hacen más lento.\n\nControl, Opción y R devuelven el guion al inicio. Control, Opción y T ocultan el panel o lo vuelven a mostrar.\n\nCuando estés listo, abre el ícono de la barra de menú, elige Editar guion y reemplaza todo esto con tus propias palabras." } }
+      }
     }
   },
   "version" : "1.0"

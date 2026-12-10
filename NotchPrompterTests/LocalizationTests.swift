@@ -21,6 +21,12 @@ final class LocalizationTests: XCTestCase {
         "⌃⌥ ↓  Speed -10",
         "⌃⌥ R  Back to start",
         "⌃⌥ T  Show / hide panel",
+        "Notch Prompter is running",
+        "Look for this icon in the menu bar.",
+        "The panel may be covering it. The shortcuts work either way.",
+        "Write your first script",
+        "Example script",
+        "Example script body",
     ]
 
     static let supportedLanguages = ["en", "es"]
