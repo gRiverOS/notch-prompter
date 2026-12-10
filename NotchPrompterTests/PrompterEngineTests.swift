@@ -12,6 +12,7 @@ final class FakeClock: FrameClock {
 final class InMemoryStore: SettingsStore {
     var text: String = ""
     var speed: Double = PrompterEngine.defaultSpeed
+    var hasSeenWelcome: Bool = false
 }
 
 @MainActor
