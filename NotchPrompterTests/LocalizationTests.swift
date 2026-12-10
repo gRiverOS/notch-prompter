@@ -26,7 +26,6 @@ final class LocalizationTests: XCTestCase {
         "Look for this icon in the menu bar.",
         "The panel may be covering it. The shortcuts work either way.",
         "Write your first script",
-        "Example script",
         "Example script body",
     ]
 
@@ -98,5 +97,26 @@ final class LocalizationTests: XCTestCase {
             spanish.localizedString(forKey: "Write your script from the menu", value: nil, table: nil),
             "Escribe tu guion desde el menú"
         )
+    }
+
+    /// `String(localized:)` falls back to the key, and this one becomes the user's
+    /// stored script. If the key drifts, a new user would get the key as content.
+    func testExampleScriptResolvesToRealText() {
+        let key = "Example script body"
+        XCTAssertNotEqual(ExampleScript.text, key)
+        XCTAssertTrue(ExampleScript.text.contains("Notch Prompter"))
+    }
+
+    func testExampleScriptResolvesInSpanishFromTheBuiltAppBundle() throws {
+        let key = "Example script body"
+        let path = try XCTUnwrap(
+            Bundle(for: PrompterEngine.self).path(forResource: "es", ofType: "lproj"),
+            "es.lproj is missing from the app bundle"
+        )
+        let spanish = try XCTUnwrap(Bundle(path: path))
+        let text = spanish.localizedString(forKey: key, value: nil, table: nil)
+        XCTAssertNotEqual(text, key)
+        XCTAssertTrue(text.contains("Notch Prompter"))
+        XCTAssertTrue(text.contains("Espacio"))
     }
 }
