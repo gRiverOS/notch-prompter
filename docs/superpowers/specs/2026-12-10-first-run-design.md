@@ -15,7 +15,10 @@ This change makes the first launch hand the user the controls.
 ## Goals
 
 - After the first launch, the user knows the app is running, where its icon is,
-  and what the four shortcuts do.
+  and what the shortcuts do. There are five actions shown as four rows, since
+  speed up and speed down share one, exactly as the README's table does.
+  `⌃⌥T` is the one that matters most and is never omitted: it is the only way
+  out for a user whose menu bar icon is behind the panel.
 - A user whose menu bar icon is hidden behind the panel can still work the app.
 - The first time they press play, something scrolls.
 
@@ -71,6 +74,40 @@ means the first play scrolls real text.
 is false. It is treated as already seen when a script exists, so people
 upgrading from an earlier version are not shown a welcome for an app they have
 been using.
+
+## Decisions settled after review
+
+These came out of a read-through by someone who would have had to guess.
+
+- **The flag is written when the window is shown**, not when its button is
+  clicked. Closing it with the red button is a choice, and showing it again on
+  every launch would contradict "nothing shown more than once". The cost is
+  that a crash before reading it loses the welcome; that is the better trade.
+- **Existing users are settled once.** On first launch, if a script is already
+  stored, the flag is written true immediately and nothing is shown. Otherwise
+  someone who later clears their script would be welcomed to an app they have
+  used for months.
+- **"No script" means empty after trimming whitespace.** `UserDefaultsStore`
+  returns `""` for a key that was never set, so never-set and set-to-empty are
+  the same thing and are treated the same.
+- **The example script is written to the store at first launch**, not merely
+  pre-filled in the editor. The goal is that the first play scrolls something;
+  pre-filling only works if the user presses the button, which is precisely
+  what they may not do. The panel therefore shows the example from the first
+  moment, and the user can replace it like any other script.
+- **The example comes from the String Catalog** like every other string,
+  resolved at the moment it is stored. A Spanish system gets the Spanish
+  example, and it stays in that language afterwards because it is now the
+  user's content, not UI. `LocalizationTests` covers it like the rest.
+- **The welcome window activates the app**, the way the editor does. It sits at
+  a normal window level and the panel is not moved or hidden. A window that
+  does not come forward is a window nobody reads, which defeats the point.
+- **The icon is shown as the `MenuBarIcon` template asset**, tinted for the
+  current appearance. No new artwork.
+- **The first-run decision is a pure function**, separate from the AppKit
+  window code, and `hasSeenWelcome` joins `SettingsStore`'s protocol so every
+  test double conforms. That is what makes the upgrade and empty-script cases
+  testable without launching an app.
 
 ## Left to the builder
 
