@@ -8,6 +8,7 @@ final class LocalizationTests: XCTestCase {
     /// you add a user-facing string, so a missing translation fails the suite.
     static let requiredKeys = [
         "Edit Script…",
+        "Welcome",
         "Show Panel",
         "Hide Panel",
         "Shortcuts",

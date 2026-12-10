@@ -70,7 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject, NSWi
             backing: .buffered,
             defer: false
         )
-        window.title = String(localized: "Example script")
+        window.title = String(localized: "Welcome")
         window.contentView = NSHostingView(rootView: WelcomeView { [weak self] in
             self?.welcomeWindow?.close()
             self?.openEditor()
