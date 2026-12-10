@@ -1,9 +1,10 @@
 import Foundation
 
-/// Persists the script text and scroll speed. Injectable for tests.
+/// Persists the script text, scroll speed and whether the welcome was shown. Injectable for tests.
 protocol SettingsStore: AnyObject {
     var text: String { get set }
     var speed: Double { get set }
+    var hasSeenWelcome: Bool { get set }
 }
 
 final class UserDefaultsStore: SettingsStore {
@@ -11,6 +12,7 @@ final class UserDefaultsStore: SettingsStore {
     private enum Key {
         static let text = "script.text"
         static let speed = "prompter.speed"
+        static let welcomeSeen = "welcome.seen"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -28,5 +30,10 @@ final class UserDefaultsStore: SettingsStore {
             return stored == 0 ? PrompterEngine.defaultSpeed : stored
         }
         set { defaults.set(newValue, forKey: Key.speed) }
+    }
+
+    var hasSeenWelcome: Bool {
+        get { defaults.bool(forKey: Key.welcomeSeen) }
+        set { defaults.set(newValue, forKey: Key.welcomeSeen) }
     }
 }

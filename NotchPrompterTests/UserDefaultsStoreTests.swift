@@ -29,4 +29,14 @@ final class UserDefaultsStoreTests: XCTestCase {
         XCTAssertEqual(reloaded.text, "guion")
         XCTAssertEqual(reloaded.speed, 120)
     }
+
+    func testWelcomeIsUnseenByDefault() {
+        XCTAssertFalse(store.hasSeenWelcome)
+    }
+
+    func testTheWelcomeFlagRoundTrips() {
+        store.hasSeenWelcome = true
+        let reloaded = UserDefaultsStore(defaults: defaults)
+        XCTAssertTrue(reloaded.hasSeenWelcome)
+    }
 }
