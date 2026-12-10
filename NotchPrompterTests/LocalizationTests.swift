@@ -9,6 +9,7 @@ final class LocalizationTests: XCTestCase {
     static let requiredKeys = [
         "Edit Script…",
         "Welcome",
+        "Show Welcome",
         "Show Panel",
         "Hide Panel",
         "Shortcuts",
