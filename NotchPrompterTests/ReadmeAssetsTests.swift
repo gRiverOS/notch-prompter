@@ -27,14 +27,48 @@ final class ReadmeAssetsTests: XCTestCase {
         }
     }
 
+    /// Walks the path one component at a time against each directory's real
+    /// listing, so the comparison is case-sensitive even though the filesystem
+    /// underneath is not.
+    private func existsCaseSensitively(_ relativePath: String) -> Bool {
+        var current = root!
+        for component in relativePath.split(separator: "/").map(String.init) {
+            let entries = (try? FileManager.default.contentsOfDirectory(atPath: current.path)) ?? []
+            guard entries.contains(component) else { return false }
+            current = current.appending(path: component)
+        }
+        return true
+    }
+
     func testEveryImageTheReadmeReferencesExists() throws {
         let local = try imageTargets().filter { !$0.hasPrefix("http") }
         XCTAssertFalse(local.isEmpty, "the README references no local images at all")
 
-        let missing = local.filter {
-            !FileManager.default.fileExists(atPath: root.appending(path: $0).path)
-        }
+        let missing = local.filter { !existsCaseSensitively($0) }
         XCTAssertTrue(missing.isEmpty, "README points at files that do not exist: \(missing)")
+    }
+
+    /// `FileManager.fileExists` is case-insensitive on macOS, and so is the CI
+    /// runner's filesystem, but GitHub serves paths case-sensitively. Without
+    /// this, `docs/Demo.gif` would pass everywhere we check and still render as
+    /// a broken image on the web.
+    func testTheExistenceCheckIsCaseSensitive() {
+        XCTAssertTrue(existsCaseSensitively(Self.demoPath))
+        XCTAssertFalse(
+            existsCaseSensitively("DOCS/Demo.GIF"),
+            "a wrong-case path must be rejected: it resolves on macOS but breaks on GitHub"
+        )
+    }
+
+    func testTheDemoStaysSmallEnoughToLoadQuickly() throws {
+        let path = root.appending(path: Self.demoPath).path
+        let size = try XCTUnwrap(
+            FileManager.default.attributesOfItem(atPath: path)[.size] as? Int
+        )
+        XCTAssertLessThan(
+            size, 2_000_000,
+            "the demo is the first thing a visitor loads; re-record at a smaller scale"
+        )
     }
 
     func testTheReadmeShowsTheDemo() throws {
