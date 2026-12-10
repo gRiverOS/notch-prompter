@@ -57,6 +57,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject, NSWi
     /// Loads the example and marks the welcome as seen before opening the window,
     /// so the panel already has text behind it.
     private func applyFirstRun() {
+        // The XCTest host launches this real app against the user's real
+        // UserDefaults. Without this guard, a test run on a machine whose stored
+        // script is empty would write the example over it.
+        guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
         let outcome = FirstRun.decide(hasSeenWelcome: store.hasSeenWelcome, storedScript: engine.text)
         if outcome.loadsExampleScript { engine.text = ExampleScript.text }
         if outcome.marksWelcomeSeen { store.hasSeenWelcome = true }
