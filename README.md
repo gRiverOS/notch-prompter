@@ -4,6 +4,8 @@
 
 A teleprompter for macOS that hangs from the notch. Built for recording videos while talking to the camera: the text sits right below the lens.
 
+![The panel scrolling a script under the MacBook notch](docs/demo.gif)
+
 Available in English and Spanish.
 
 ## Install
@@ -87,6 +89,20 @@ scripts/release.sh <version>
 It builds a Release binary, signs it with hardened runtime, notarizes and staples it, runs a Gatekeeper check, tags the version and publishes a GitHub Release with the zip attached. It then bumps the [Homebrew cask](https://github.com/gRiverOS/homebrew-tap) to the new version and sha256, and pushes it. Set `TAP_DIR` if your clone of the tap is not at `~/dev/personal/homebrew-tap`.
 
 Versions follow [Semantic Versioning](https://semver.org).
+
+## How it works
+
+A few decisions worth knowing before reading the code.
+
+**The panel is a non-activating `NSPanel`** above the status bar level, joined to all Spaces and marked as full-screen auxiliary. That is what lets it stay visible over an app in full screen while never taking focus from whatever you are recording in. It ignores mouse events entirely, since it has nothing to click.
+
+**The shortcuts are Carbon `RegisterEventHotKey`**, not an event tap. The difference matters to the person installing it: an event tap would make macOS demand Accessibility access, which means handing an app the ability to read every keystroke. `RegisterEventHotKey` only asks to be told when one specific combination is pressed, so the app needs no permission prompt at all.
+
+**The scroll engine owns no clock and no storage.** It takes a frame source and a settings store as protocols, so the tests drive it tick by tick and assert on real behaviour instead of waiting on a display link. That is why the timing, the speed clamping and the stop-at-the-end are covered by fast unit tests rather than by watching the screen.
+
+**The suite covers the parts that break quietly:** the geometry that places the panel on a notched screen and on an external one, the engine's state transitions, the preference round trip, that every interface string is translated in both languages, that the icon assets match the sizes they declare, and that the bundle identifier never changes, because it is the key the saved script lives under.
+
+**Releases are signed, notarized and stapled** by `scripts/release.sh`, which also refuses to ship a build carrying a debug entitlement and bumps the Homebrew cask. The CI badge above runs the suite on a clean macOS runner.
 
 ## License
 
