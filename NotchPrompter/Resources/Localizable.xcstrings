@@ -112,6 +112,13 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Escribe tu primer guion" } }
       }
     },
+    "Welcome" : {
+      "comment" : "Title of the first-run welcome window",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Welcome" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Te damos la bienvenida" } }
+      }
+    },
     "Example script" : {
       "comment" : "Title of the first-run welcome window",
       "localizations" : {
