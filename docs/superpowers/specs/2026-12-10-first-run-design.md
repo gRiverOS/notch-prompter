@@ -15,8 +15,10 @@ This change makes the first launch hand the user the controls.
 ## Goals
 
 - After the first launch, the user knows the app is running, where its icon is,
-  and what the shortcuts do. There are five actions shown as four rows, since
-  speed up and speed down share one, exactly as the README's table does.
+  and what the shortcuts do. The window shows five rows, one per
+  `HotKeyCenter.Action`, derived from `Action.allCases` rather than grouped by
+  hand (the README's table folds speed up and down into one row). Deriving means
+  the window cannot drift from the real bindings or omit a new action.
   `⌃⌥T` is the one that matters most and is never omitted: it is the only way
   out for a user whose menu bar icon is behind the panel.
 - A user whose menu bar icon is hidden behind the panel can still work the app.
@@ -93,8 +95,13 @@ These came out of a read-through by someone who would have had to guess.
 - **The example script is written to the store at first launch**, not merely
   pre-filled in the editor. The goal is that the first play scrolls something;
   pre-filling only works if the user presses the button, which is precisely
-  what they may not do. The panel therefore shows the example from the first
-  moment, and the user can replace it like any other script.
+  what they may not do. The panel does not show the example from the first
+  moment: the script is padded by the viewport height, so at offset 0 nothing is
+  visible and the panel is black until the first play. That is acceptable
+  because the example's first paragraph gives the two shortcuts that matter
+  (start and stop, and hide the panel if it covers the menu bar icon), so the
+  first play reads out the way back in. The welcome window also has a menu item
+  to reopen it. The user can replace the example like any other script.
 - **The example comes from the String Catalog** like every other string,
   resolved at the moment it is stored. A Spanish system gets the Spanish
   example, and it stays in that language afterwards because it is now the
