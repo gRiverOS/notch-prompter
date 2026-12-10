@@ -27,13 +27,22 @@ struct NotchPrompterApp: App {
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject, NSWindowDelegate {
-    let engine = PrompterEngine(clock: DisplayLinkClock(), store: UserDefaultsStore())
+    private let store: SettingsStore
+    let engine: PrompterEngine
     private var panel: PrompterPanel?
     private var editorWindow: NSWindow?
+    private var welcomeWindow: NSWindow?
     private let draft = ScriptDraft(text: "")
     private let hotKeys = HotKeyCenter()
     @Published private(set) var isPanelVisible = false
     @Published private(set) var failedHotKeys: [HotKeyCenter.Action] = []
+
+    override init() {
+        let store = UserDefaultsStore()
+        self.store = store
+        self.engine = PrompterEngine(clock: DisplayLinkClock(), store: store)
+        super.init()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         hotKeys.handler = { [weak self] action in
@@ -42,6 +51,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject, NSWi
         hotKeys.register()
         failedHotKeys = hotKeys.failed
         showPanel()
+        applyFirstRun()
+    }
+
+    /// Loads the example and marks the welcome as seen before opening the window,
+    /// so the panel already has text behind it.
+    private func applyFirstRun() {
+        let outcome = FirstRun.decide(hasSeenWelcome: store.hasSeenWelcome, storedScript: engine.text)
+        if outcome.loadsExampleScript { engine.text = ExampleScript.text }
+        if outcome.marksWelcomeSeen { store.hasSeenWelcome = true }
+        if outcome.showsWelcome { openWelcome() }
+    }
+
+    private func openWelcome() {
+        let window = NSWindow(
+            contentRect: CGRect(x: 0, y: 0, width: 380, height: 300),
+            styleMask: [.titled, .closable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = String(localized: "Example script")
+        window.contentView = NSHostingView(rootView: WelcomeView { [weak self] in
+            self?.welcomeWindow?.close()
+            self?.openEditor()
+        })
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+        window.center()
+        welcomeWindow = window
+        window.makeKeyAndOrderFront(nil)
+        NSApplication.shared.activate(ignoringOtherApps: true)
     }
 
     func togglePanel() {
