@@ -20,6 +20,14 @@ Or download the latest `NotchPrompter-<version>.zip` from [Releases](https://git
 
 The app is signed with a Developer ID and notarized, so it opens without warnings.
 
+## First launch
+
+The first time it runs, a welcome window tells you the app is live, shows the menu bar icon so you can find it, and lists the shortcuts. It is an ordinary window: close it whenever you like, and reopen it any time from **Show Welcome** in the menu bar.
+
+An example script is loaded too, so the first time you press play there is something to read. Its opening lines give you the two shortcuts that matter most, including how to hide the panel if it is sitting over the menu bar icon. Replace it with your own text whenever you are ready; it is a normal script with nothing special about it.
+
+If you already had a script saved before updating, none of this appears. An existing script is taken as proof you have been using the app and know your way around.
+
 ## Requirements
 
 - macOS 14+
@@ -56,6 +64,8 @@ xcodebuild test -project NotchPrompter.xcodeproj -scheme NotchPrompter -destinat
 | ⌃⌥ T | Show / hide panel |
 
 The script is edited from the menu bar icon and saved automatically when the editor window closes.
+
+The shortcuts need no permissions at all. See [How it works](#how-it-works) for why that is worth knowing.
 
 ## Languages
 
